@@ -15,7 +15,24 @@ python -m unittest discover -s tests -v
 ```
 
 Without installing: `PYTHONPATH=src python -m ibkr_agent simulate`.
-The demo emits one synthetic `DEMO` event and a HOLD decision. BUY/SELL proposals are rejected. No LLM, real market data, account access, background daemon or persistence is implemented.
+The demo emits one synthetic `DEMO` event and a HOLD decision. BUY/SELL proposals are rejected. This command runs locally using synthetic data.
+
+## Replay in the terminal
+
+Start with `ibkr-agent shell` or `PYTHONPATH=src python -m ibkr_agent shell`.
+
+- `replay` shows the assessment for three synthetic market events. Expect an accepted HOLD and two rejected order proposals.
+- `inspect 2` shows the second event, its proposal, and the reason for its assessment.
+- `replay your_package.module:YourStrategy` starts a fresh instance of a trusted installed strategy.
+- `help` lists commands and `exit` or EOF closes the shell. The latest successful replay stays in memory for the session.
+
+## Chat about a replay
+
+With the Codex CLI on your PATH and signed in with ChatGPT, run `ibkr-agent chat` or `.venv/bin/ibkr-agent chat` from the repo root. At the prompt, try “Run the demo replay and explain event 2.” Then ask “What about event 3?” Type `/exit` to close the session.
+
+From `ibkr-agent shell`, type `chat` to open the same agent. `/exit` returns you to the command prompt.
+
+Chat uses your Codex subscription through Codex App Server. Each launch opens an ephemeral Codex thread with the built-in synthetic replay and event inspection tools.
 
 ## Strategy extensions
 
