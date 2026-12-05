@@ -1,5 +1,7 @@
 # Development instructions
 
+Codex provides the interface for developing and testing strategies. This repository owns the trading engine, its simulation tools and public strategy contracts.
+
 - This is a fresh public project. Do not import previous projects or private strategies.
 - Python 3.11+; use small tested changes and standard-library code where practical.
 - Run `PYTHONPATH=src python -m unittest discover -s tests -v` before commits.

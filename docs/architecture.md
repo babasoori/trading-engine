@@ -1,12 +1,14 @@
 # Architecture and privacy boundary
 
-Market source -> event loop -> strategy -> deterministic risk gate -> execution adapter.
+Codex calls the local replay and inspection tools over MCP. The Python engine passes synthetic market events to a trusted strategy and records each decision alongside its deterministic risk assessment. The latest replay lives in memory for the MCP session. Event timestamps are descriptive in this milestone.
 
-This scaffold implements only synthetic events, a strategy protocol and a fail-closed assessment. There is deliberately no execution adapter yet. The timestamp is descriptive in this demo; freshness validation must be implemented before real data is used.
+The intended design uses the same strategy code for historical replay and incoming events. A strategy emits a signal. An alert handler can report it, and a future execution adapter can act on it after risk checks. Interactive Brokers is the first planned broker adapter.
 
-Public: generic contracts, adapters, risk machinery, educational examples, synthetic tests.
-Private: proprietary strategies and prompts, parameters, research and strategy-specific tests.
-Outside Git: credentials, account exports, real trade logs and trading-state databases.
+| Location | Contents |
+| --- | --- |
+| Public engine | Generic strategy contracts, adapters, alert formats, risk checks, educational examples and synthetic tests |
+| Private strategy repository | Proprietary rules, prompts, parameters, research, backtest results and strategy-specific tests |
+| Outside Git | Credentials, webhook URLs, account exports, live signals and alerts, trade logs and trading-state databases |
 
 Use independent sibling repositories and separate public/private coding workspaces. Public CI must never fetch private strategies. Do not put private code in public branches, PRs, issue text, build logs, artifacts or container images. Secret scanners do not identify proprietary strategy logic. Hosted-model privacy is a separate question from GitHub repository visibility.
 

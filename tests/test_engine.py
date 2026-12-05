@@ -1,10 +1,10 @@
 import io
 import unittest
 from contextlib import redirect_stdout
-from ibkr_agent.cli import main, load_strategy
-from ibkr_agent.contracts import Decision, MarketEvent
-from ibkr_agent.engine import assess, run
-from ibkr_agent.strategies import HoldStrategy
+from trading_engine.cli import main, load_strategy
+from trading_engine.contracts import Decision, MarketEvent
+from trading_engine.engine import assess, run
+from trading_engine.strategies import HoldStrategy
 
 class EngineTests(unittest.TestCase):
     def setUp(self):
@@ -25,7 +25,7 @@ class EngineTests(unittest.TestCase):
     def test_invalid_return(self):
         with self.assertRaises(TypeError): assess(self.event, None)
     def test_plugin(self):
-        self.assertIsInstance(load_strategy("ibkr_agent.strategies:HoldStrategy"), HoldStrategy)
+        self.assertIsInstance(load_strategy("trading_engine.strategies:HoldStrategy"), HoldStrategy)
     def test_bad_plugin_spec(self):
         with self.assertRaises(ValueError): load_strategy("bad")
     def test_cli(self):

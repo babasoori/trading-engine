@@ -1,0 +1,4 @@
+[mcp_servers.trading-engine]
+command = "python3"
+args = ["-B", "-m", "trading_engine", "mcp"]
+env = { PYTHONPATH = "src" }
