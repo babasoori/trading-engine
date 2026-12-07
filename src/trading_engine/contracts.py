@@ -16,3 +16,21 @@ class Decision:
 
 class Strategy(Protocol):
     def decide(self, event: MarketEvent) -> Decision: ...
+
+
+@dataclass(frozen=True)
+class BarEvent(MarketEvent):
+    """Completed trade bar. timestamp is the UTC end and price is the close."""
+
+    contract_id: int
+    exchange: str
+    contract_month: str
+    interval_minutes: int
+    open: float
+    high: float
+    low: float
+    volume: int | None
+
+    @property
+    def close(self) -> float:
+        return self.price
